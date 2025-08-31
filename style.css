@@ -1,0 +1,191 @@
+/* Importação de fonte do Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@400;700&display=swap');
+
+/* Estilos gerais e reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #f0f2f5;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* --- Menu de Navegação --- */
+.header {
+    background-color: #fff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-menu {
+    display: flex;
+    justify-content: center;
+    padding: 1.5rem 0;
+    gap: 2.5rem;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: #555;
+    font-size: 1.1rem;
+    font-weight: 700;
+    padding: 0.5rem 1rem;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -5px;
+    transform: translateX(-50%) scaleX(0);
+    width: 60%;
+    height: 3px;
+    background-color: #333;
+    transition: transform 0.3s ease;
+}
+
+.nav-link:hover::after {
+    transform: translateX(-50%) scaleX(1);
+}
+
+.nav-link.current {
+    color: #000;
+}
+
+.nav-link.current::after {
+    transform: translateX(-50%) scaleX(1);
+    background-color: #000;
+}
+
+/* --- Layout da Página --- */
+.container {
+    max-width: 960px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+/* Títulos e Parágrafos */
+.title {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 2rem;
+}
+
+.bio-section, .contributions-section, .gallery-section {
+    background-color: #fff;
+    padding: 2.5rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.description {
+    text-align: justify;
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+}
+
+.main-image {
+    display: block;
+    margin: 0 auto 2rem;
+    border-radius: 8px;
+    max-width: 50%;
+    height: 50%;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Estilos da página de Contribuições --- */
+.contribution-item {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.contribution-item:nth-child(even) {
+    flex-direction: row-reverse;
+}
+
+.contribution-img {
+    flex-shrink: 0;
+    border-radius: 8px;
+    width: 300px;
+    height: 200px;
+    object-fit: cover;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.contribution-text h3 {
+    font-size: 1.5rem;
+    color: #4a69bd;
+    margin-bottom: 0.5rem;
+}
+
+/* --- Estilos da página de Obras (Galeria) --- */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.gallery-item {
+    text-align: center;
+    background-color: #f9f9f9;
+    padding: 1rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.gallery-item img {
+    max-width: 250px;
+    height: 200px;
+    border-radius: 5px;
+    margin-bottom: 0.5rem;
+}
+
+.gallery-item h3 {
+    font-size: 1.2rem;
+    color: #2c3e50;
+}
+
+/* --- Rodapé --- */
+.footer {
+    text-align: center;
+    padding: 1.5rem 0;
+    margin-top: 2rem;
+    border-top: 1px solid #ddd;
+    color: #777;
+    font-size: 0.9rem;
+}
+
+/* --- Responsividade --- */
+@media (max-width: 768px) {
+    .nav-menu {
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+    .title {
+        font-size: 2.5rem;
+    }
+    .contribution-item {
+        flex-direction: column;
+        text-align: center;
+    }
+    .contribution-item:nth-child(even) {
+        flex-direction: column;
+    }
+    .contribution-img {
+        width: 100%;
+        height: auto;
+    }
+}
